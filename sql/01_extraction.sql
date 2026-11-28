@@ -1,3 +1,4 @@
+-- 1. Membuat tabel silver bersih (data historis sebelum Maret 2023)
 CREATE OR REPLACE TABLE `silver_retail.clean_sales` AS
 SELECT
   invoice_no,
@@ -14,6 +15,7 @@ SELECT
 FROM `bronze_retail.raw_sales`
 WHERE invoice_date < '2023-03-01';
 
+-- 2. Membuat tabel staging untuk simulasi ETL CDC (transaksi Maret 2023)
 CREATE OR REPLACE TABLE `silver_retail.staging_new_sales` AS
 SELECT
   invoice_no,
@@ -30,6 +32,7 @@ SELECT
 FROM `bronze_retail.raw_sales`
 WHERE invoice_date >= '2023-03-01';
 
+-- 3. Membuat Layer Gold dengan Partitioning & Clustering
 CREATE OR REPLACE TABLE `gold_retail.fact_sales`
 PARTITION BY invoice_date
 CLUSTER BY shopping_mall, category AS
